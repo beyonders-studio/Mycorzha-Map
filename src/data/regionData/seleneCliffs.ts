@@ -65,7 +65,7 @@ As the birds of Mycorzha live naturally a mix of both nomadic and permanent resi
       name: "Flora and Fauna",
       id: "flora-and-fauna",
       content:
-        "The Isles of Mycorzha share the climate of the Northern Americas. While they have some unique plants or mushrooms that only grow on the Isles you might know a few of these plants. Maybe you can find them where you live?\n\nIf you find some share your photots with us on Instagram by tagging us @morelitea! Remember to take nothing but photos and leave nothing but footprints.",
+        "The Isles of Mycorzha share the climate of the Northern Americas. While they have some unique plants or mushrooms that only grow on the Isles you might know a few of these plants. Maybe you can find them where you live?\n\nIf you find some share your photos with us on Instagram by tagging us @beyonders.studio! Remember to take nothing but photos and leave nothing but footprints.",
       subsectionType: "tabs",
       subsections: [
         {

@@ -28,7 +28,7 @@ Mycorzha Map is an interactive exploration companion for the fungal realms of My
 ## Getting Started
 
 ```bash
-git clone https://github.com/Morelitea/Mycorzha-Map.git
+git clone https://github.com/beyonders-studio/Mycorzha-Map.git
 cd Mycorzha-Map
 corepack enable
 pnpm install
@@ -96,4 +96,4 @@ Mycorzha-Map/
 
 ## Acknowledgements
 
-Built by the Morelitea team to bring the mushroom realms to life in both browser and desktop experiences.
+Built by the Beyonders Studio team to bring the mushroom realms to life in both browser and desktop experiences.

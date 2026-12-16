@@ -197,6 +197,23 @@ fn join_segments(base: &Path, segments: &[String]) -> PathBuf {
     path
 }
 
+/// The identifier builds up to 2.2.0 shipped with, which named their data folder.
+const OLD_IDENTIFIER: &str = "com.morelitea.mycorzha-map";
+
+/// Moves imported creatures and images out of the old identifier's folder, so
+/// updating keeps them. Anything already imported under the new one stays.
+fn move_old_data(data_dir: &Path) -> std::io::Result<()> {
+    let old_dir = data_dir.with_file_name(OLD_IDENTIFIER);
+    for folder in ["images", "creatures"] {
+        let (from, to) = (old_dir.join(folder), data_dir.join(folder));
+        if from.is_dir() && !to.exists() {
+            fs::create_dir_all(data_dir)?;
+            fs::rename(from, to)?;
+        }
+    }
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -208,6 +225,9 @@ pub fn run() {
             let _ = scope.allow_directory("$HOME", false);
 
             if let Ok(app_data_dir) = app.path().app_data_dir() {
+                if let Err(err) = move_old_data(&app_data_dir) {
+                    eprintln!("Could not move data from {OLD_IDENTIFIER}: {err}");
+                }
                 if let Some(path_str) = app_data_dir.to_str() {
                     let _ = scope.allow_directory(path_str, true);
                     let asset_scope = app.asset_protocol_scope();
@@ -219,4 +239,30 @@ pub fn run() {
         })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn old_data_moves_once_and_never_overwrites() {
+        let root = std::env::temp_dir().join(format!("mycorzha-move-{}", std::process::id()));
+        let old = root.join(OLD_IDENTIFIER).join("creatures");
+        let new = root.join("studio.beyonders.mycorzha-map");
+        let amani = new.join("creatures/amani.json");
+
+        fs::create_dir_all(&old).unwrap();
+        fs::write(old.join("amani.json"), "imported").unwrap();
+        move_old_data(&new).unwrap();
+        assert_eq!(fs::read_to_string(&amani).unwrap(), "imported");
+        assert!(!old.exists());
+
+        fs::create_dir_all(&old).unwrap();
+        fs::write(old.join("amani.json"), "stale").unwrap();
+        move_old_data(&new).unwrap();
+        assert_eq!(fs::read_to_string(&amani).unwrap(), "imported");
+
+        fs::remove_dir_all(&root).unwrap();
+    }
 }

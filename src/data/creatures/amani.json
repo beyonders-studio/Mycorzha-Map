@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/Morelitea/Mycorzha-Map/refs/heads/main/moreliteaCreatureSchema.json",
+  "$schema": "https://raw.githubusercontent.com/beyonders-studio/Mycorzha-Map/refs/heads/main/creatureSchema.json",
   "name": "Amani",
   "id": "amani",
   "regionId": "luna-valley",
@@ -32,7 +32,7 @@
   "seoMetaDescription": "Amani is a painter, artist, and poet; a quiet dreamer with deep emotions and big dreams.",
   "extraDescription": "Amani is a dreamer and an artist, full of quiet musings and deep currents of creativity.",
   "locationDescription": "Residing in the Moonbrush Hallow Artist's Den of Luna Valley",
-  "locationLink": "https://morelitea.com/pages/luna-valley",
+  "locationLink": "https://wiki.beyonders.studio/mycorzha-isles/luna-valley",
   "productMetadata": {
     "productSubtitle": "Amani",
     "teaCharacter": "Amani is a quiet soul, a dreamer and artist who finds joy in the magical worlds of fantasy and fiction. Often found napping or joining friends on gentle adventures, Amani cherishes the beauty of the forest and the power of a good story. With a heart full of imagination and a penchant for relaxation, Amani has created a tea blend that captures the essence of a dreamy forest night and her favorite Fly Amanita mushrooms that match her spots, while lulling you to a comfortable rest.",
